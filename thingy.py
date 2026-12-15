@@ -16,9 +16,9 @@ digit_3 = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
 def choose_location():
   print("Building letter: F, G")
   building_choice = input("Enter the letter of your choice: ")
-  if building_choice == "F":
+  if building_choice.lower() == "f":
     building_choice = 0
-  if building_choice == "G":
+  if building_choice.lower() == "g":
     building_choice = 1
 
   print("Building number first digit: 1, 2, 3")
@@ -51,6 +51,13 @@ def choose_event():
     severity_choice = 2
   print(alerts[event_choice] + ", " + severity_options[severity_choice])
 
+def send_alert():
+  try:
+    response = r.post(get_url+new_user+user+post_url_append+alerts[event_choice]+", "+severity_options[severity_choice]+", "+building[building_choice]+digit_1[digit_1_choice-1]+digit_2[digit_2_choice]+digit_3[digit_3_choice])
+    print("Alert sent successfully")
+  except Exception as e:
+    print("Error: " + str(e))
+
 def get_alerts():
   try:
     response = r.get(get_url+user)
@@ -71,4 +78,6 @@ def get_alerts():
   except Exception as e:
     print("Error:", e)
 
+choose_location()
 choose_event()
+send_alert()
