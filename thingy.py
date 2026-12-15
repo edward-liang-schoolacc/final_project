@@ -1,7 +1,7 @@
 import requests as r
 
 get_url = "https://cs-api.pltw.org/"
-user = ""
+user = "nethacknoob"
 #make the user later idk
 post_url_append = "?text="
 new_user = "newuser/"
@@ -12,6 +12,15 @@ building = ["F", "G"]
 digit_1 = ["1", "2", "3"]
 digit_2 = ["0", "1", "2", "3", "4"]
 digit_3 = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+
+#define local variables here first
+
+building_choice = 0
+digit_1_choice = 0
+digit_2_choice = 0
+digit_3_choice = 0
+event_choice = 0
+severity_choice = 0
 
 def choose_location():
   print("Building letter: F, G")
@@ -61,19 +70,21 @@ def send_alert():
 def get_alerts():
   try:
     response = r.get(get_url+user)
+    response.raise_for_status()
     alerts = response.json()
     if len(alerts)==0:
       print("Nothing's on fire currently, don't worry")
     else:
       for alert in alerts:
-        print("\nTitle: "+alert["title"])
-        print("\nLocation: "+alert[building]+alert[digit_1]+alert[digit_2]+alert[digit_3])
-        print("\nMessage: "+alert["message"])
-        if alert["severity_options"].lower() == "emergency":
+        print("\nTitle: " + alert["title"])
+        print("\nLocation: " + alert["location"])
+        print("\nMessage: " + alert["message"])
+        severity = alert["severity"].lower()
+        if severity == "emergency":
           print("\nEmergency")
-        elif alert["severity_options"].lower() == "warning":
+        elif severity == "warning":
           print("\nWarning")
-        elif alert["severity_options"].lower() == "information":
+        elif severity == "information":
           print("\nInformation")
   except Exception as e:
     print("Error:", e)
