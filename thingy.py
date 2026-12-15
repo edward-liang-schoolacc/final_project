@@ -34,7 +34,22 @@ def choose_location():
   print(building[building_choice] + digit_1[digit_1_choice-1] + digit_2[digit_2_choice] + digit_3[digit_3_choice])
 
 def choose_event():
-  
+  print("Event: Cooking Fire, Intruder Drill")
+  event_choice = input("Enter the event of your choice: ")
+  if str(event_choice).lower() == "cooking fire":
+    event_choice = 0
+  if str(event_choice).lower() == "intruder drill":
+    event_choice = 1
+
+  print("Severity: Information, Warning, Emergency")
+  severity_choice = input("Enter the severity of your choice: ")
+  if str(severity_choice).lower() == "information":
+    severity_choice = 0
+  if str(severity_choice).lower() == "warning":
+    severity_choice = 1
+  if str(severity_choice).lower() == "emergency":
+    severity_choice = 2
+  print(alerts[event_choice] + ", " + severity_options[severity_choice])
 
 def get_alerts():
   try:
@@ -47,13 +62,13 @@ def get_alerts():
         print("\nTitle: "+alert["title"])
         print("\nLocation: "+alert[building]+alert[digit_1]+alert[digit_2]+alert[digit_3])
         print("\nMessage: "+alert["message"])
-        if alert["severity_options"] == "Emergency":
+        if alert["severity_options"].lower() == "emergency":
           print("\nEmergency")
-        elif alert["severity_options"] == "Warning":
+        elif alert["severity_options"].lower() == "warning":
           print("\nWarning")
-        elif alert["severity_options"] == "Information":
+        elif alert["severity_options"].lower() == "information":
           print("\nInformation")
   except Exception as e:
     print("Error:", e)
 
-choose_location()
+choose_event()
