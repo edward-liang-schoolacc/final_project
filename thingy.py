@@ -2,7 +2,6 @@ import requests as r
 
 get_url = "https://cs-api.pltw.org/"
 user = "nethacknoob"
-#make the user later idk
 
 alerts = ["Cooking Fire", "Intruder Drill"]
 severity_options = ["Information", "Warning", "Emergency"]
@@ -90,7 +89,20 @@ def get_alerts():
     for message in messages:
       print("\n" + str(message))
 
-location = choose_location()
-event, severity = choose_event()
-send_alert(event, severity, location)
-#get_alerts()
+def choose_action():
+  print("Choose what you want to do:")
+  print("1. Make an alert")
+  print("2. Get alerts")
+  action = input("Enter 1 or 2: ")
+  return action
+
+def run_program():
+  action = choose_action()
+  if action == "1":
+    location = choose_location()
+    event, severity = choose_event()
+    send_alert(event, severity, location)
+  else:
+    get_alerts()
+
+run_program()
