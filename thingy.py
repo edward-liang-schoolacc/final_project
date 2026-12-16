@@ -1,7 +1,7 @@
 import requests as r
 
 get_url = "https://cs-api.pltw.org/"
-user = "nethacknoob"
+user = "testproject"
 
 alerts = ["Cooking Fire", "Intruder Drill"]
 severity_options = ["Information", "Warning", "Emergency"]
